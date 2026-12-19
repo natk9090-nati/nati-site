@@ -12,7 +12,7 @@ const ITEMS: { id: Panel; label: string; icon: typeof Type }[] = [
 export default function Dock() {
   const s = useStore()
   return (
-    <div className="fixed left-1/2 -translate-x-1/2 z-40" style={{ bottom: 'max(16px, env(safe-area-inset-bottom))' }}>
+    <div className="fixed left-1/2 -translate-x-1/2 z-40 bottom-[calc(72px+env(safe-area-inset-bottom))] sm:bottom-[calc(16px+env(safe-area-inset-bottom))]">
       <div className="glass px-2 py-1.5 flex items-center gap-1">
         {ITEMS.map((it) => {
           const Icon = it.icon

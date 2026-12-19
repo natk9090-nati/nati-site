@@ -29,7 +29,7 @@ export default function Editor() {
   }, [])
 
   const f = formatById(design?.formatId ?? 'post')
-  const fit = Math.max(0.05, Math.min((box.w - 80) / f.w, (box.h - 190) / f.h))
+  const fit = Math.max(0.05, Math.min((box.w - 80) / f.w, (box.h - 260) / f.h))
   const scale = fit * zoom
 
   const selected = design?.elements.find((e) => e.id === s.selectedId) ?? null
@@ -191,7 +191,7 @@ export default function Editor() {
     <div ref={wrapRef} className="absolute inset-0 overflow-auto scroll-thin"
       onPointerDown={(e) => { if (e.target === e.currentTarget) s.set({ selectedId: null, editingId: null }) }}>
       <Toolbar design={design} selected={selected} />
-      <div className="min-h-full min-w-full grid place-items-center" style={{ padding: '96px 40px 110px' }}
+      <div className="min-h-full min-w-full grid place-items-center" style={{ padding: '96px 24px 180px' }}
         onPointerDown={(e) => { if (e.target === e.currentTarget) s.set({ selectedId: null, editingId: null }) }}>
         <div className="shadow-[0_20px_60px_rgba(20,25,45,0.18)] rounded-[3px]" onPointerDown={onPagePointerDown} onDoubleClick={onDoubleClick}
           style={{ cursor: 'default', touchAction: 'none' }}>

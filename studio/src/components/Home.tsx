@@ -4,6 +4,7 @@ import { useStore } from '../store'
 import { FORMATS } from '../formats'
 import { buildTemplate } from '../templates'
 import { Thumb } from './DesignView'
+import InstallButton from './InstallButton'
 
 const FORMAT_STYLE: Record<string, string> = { post: 'product', story: 'headline', whatsapp: 'sale', a4: 'headline', a3: 'sale', banner: 'product' }
 
@@ -15,9 +16,12 @@ export default function Home() {
   const recent = s.designs.filter((d) => d.brandId === brand.id).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 8)
 
   return (
-    <div className="h-full overflow-y-auto scroll-thin pb-32">
+    <div className="h-full overflow-y-auto scroll-thin pb-52 sm:pb-32">
       <div className="max-w-6xl mx-auto px-6 pt-10">
-        <div className="text-mute text-[15px] mb-1">שלום, {brand.name}</div>
+        <div className="flex items-center gap-3 mb-1">
+          <div className="text-mute text-[15px] flex-1">שלום, {brand.name}</div>
+          <InstallButton />
+        </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-8">
           מה <span className="grad-text">מעצבים</span> היום?
         </h1>

@@ -13,7 +13,7 @@ import { fileToDataUrl, photoFor } from '../art'
 function PanelShell({ title, children }: { title: string; children: React.ReactNode }) {
   const s = useStore()
   return (
-    <div className="absolute top-3 right-4 bottom-24 w-[380px] max-w-[calc(100vw-32px)] glass !bg-white/95 z-30 flex flex-col pop" onPointerDown={(e) => e.stopPropagation()}>
+    <div className="absolute top-3 right-2 sm:right-4 bottom-40 sm:bottom-24 w-[380px] max-w-[calc(100vw-32px)] glass !bg-white/95 z-30 flex flex-col pop" onPointerDown={(e) => e.stopPropagation()}>
       <div className="flex items-center justify-between px-4 pt-3 pb-2">
         <h3 className="font-semibold text-[17px]">{title}</h3>
         <button className="icon-btn" onClick={() => s.set({ panel: null })}><X size={18} /></button>

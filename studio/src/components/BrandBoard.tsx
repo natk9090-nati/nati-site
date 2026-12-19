@@ -16,7 +16,7 @@ export default function BrandBoard() {
   const body = { fontFamily: familyCss(pair.body) }
 
   return (
-    <div className="h-full overflow-y-auto scroll-thin pb-32">
+    <div className="h-full overflow-y-auto scroll-thin pb-52 sm:pb-32">
       <div className="max-w-5xl mx-auto px-6 pt-8">
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-2xl font-bold">לוח המותג</h1>

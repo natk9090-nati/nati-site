@@ -28,7 +28,7 @@ export default function App() {
       {s.modal === 'sizes' && <SizesModal />}
       {s.modal === 'phone' && <PhoneModal />}
       {s.toast && (
-        <div className="fixed bottom-28 left-1/2 -translate-x-1/2 z-[80] glass px-5 py-3 text-[15px] font-medium pop">{s.toast}</div>
+        <div className="fixed bottom-44 sm:bottom-28 left-1/2 -translate-x-1/2 z-[80] glass px-5 py-3 text-[15px] font-medium pop">{s.toast}</div>
       )}
     </div>
   )
