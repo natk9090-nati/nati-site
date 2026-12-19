@@ -25,17 +25,17 @@ export default function Wizard() {
   }
 
   return (
-    <div className="fixed inset-0 z-[60] bg-[#1f2330]/25 backdrop-blur-[3px] grid place-items-center p-4">
-      <div className="flex gap-6 items-center max-h-full">
-        <div className="glass !bg-white/90 w-[520px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-40px)] flex flex-col pop">
-          <div className="px-6 pt-6">
+    <div className="fixed inset-0 z-[60] bg-[#1f2330]/25 backdrop-blur-[3px] flex items-center justify-center p-3 sm:p-4" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+      <div className="flex gap-6 items-center h-full max-h-full min-h-0">
+        <div className="glass !bg-white/95 w-[520px] max-w-[calc(100vw-24px)] max-h-full flex flex-col pop min-h-0">
+          <div className="px-5 sm:px-6 pt-5 sm:pt-6 flex-none">
             <div className="text-sm text-mute mb-1">{w.isNew ? 'מותג חדש' : 'הקמת המותג'} · צעד {step + 1} מתוך 3</div>
             <h2 className="text-2xl font-bold mb-4">{STEPS[step]}</h2>
             <div className="flex gap-1.5 mb-5">
               {STEPS.map((_, i) => <div key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? 'grad' : 'bg-black/10'}`} />)}
             </div>
           </div>
-          <div className="px-6 overflow-y-auto scroll-thin flex-1 pb-2">
+          <div className="px-5 sm:px-6 overflow-y-auto scroll-thin flex-1 min-h-0 pb-2">
             {step === 0 && (
               <div>
                 <label className="label">שם העסק</label>
@@ -70,7 +70,7 @@ export default function Wizard() {
               </div>
             )}
           </div>
-          <div className="px-6 py-4 flex items-center gap-2 border-t border-black/5">
+          <div className="px-5 sm:px-6 py-3 sm:py-4 flex items-center gap-2 border-t border-black/5 flex-none bg-white/80 rounded-b-[20px]">
             <button className="text-mute text-sm hover:text-ink px-2" onClick={skip}>דילוג</button>
             <div className="flex-1" />
             {step > 0 && <button className="btn" onClick={() => setStep(step - 1)}><ArrowRight size={16} /> הקודם</button>}

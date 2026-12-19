@@ -22,7 +22,7 @@ export function ColorsEditor({ brand, onChange }: { brand: Brand; onChange: (col
                   onClick={(e) => { e.preventDefault(); onChange(c.filter((_, j) => j !== i)) }}><X size={12} /></button>
               )}
             </label>
-            <input className="w-full text-[11px] text-center bg-transparent outline-none" dir="ltr" value={hex}
+            <input className="w-[64px] text-[10px] text-center bg-transparent outline-none tracking-tight" dir="ltr" value={hex}
               onChange={(e) => { const v = e.target.value.trim(); if (isHex(v)) onChange(c.map((x, j) => (j === i ? v.toUpperCase() : x))) }} />
             <span className="text-[11px] text-mute">{ROLE_LABELS[PALETTE_ROLES[i]]}</span>
           </div>
